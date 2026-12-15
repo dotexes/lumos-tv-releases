@@ -1,4 +1,0 @@
-User-agent: *
-Allow: /
-
-Sitemap: https://dotexes.github.io/lumos-tv-releases/sitemap.xml
