@@ -3,12 +3,13 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <title>Lumos: the cinematic, ad-free home screen for Android TV &amp; Google TV</title>
-  <meta name="description" content="Lumos is a cinematic, ad-free home screen for Android TV and Google TV. An on-device recommendation engine learns your taste, rich detail pages show everything before you press play, and it's built for Stremio with Instant Play and skipping. Everything stays on your TV." />
+  <title>Lumos: the ad-free Android TV launcher and Google TV home screen</title>
+  <meta name="description" content="Lumos is a cinematic, ad-free launcher and home screen for Android TV and Google TV. An on-device recommendation engine learns your taste, rich detail pages show everything before you press play, and it's built for Stremio with Instant Play and skipping. Everything stays on your TV." />
   <link rel="canonical" href="https://dotexes.github.io/lumos-tv-releases/" />
-  <meta name="theme-color" content="#07080d" />
+  <meta name="theme-color" content="#0b0b0d" />
   <meta name="color-scheme" content="dark" />
   <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="google-site-verification" content="hJLCVTOGUoV28336gVn4-xAbDOVYIjmpAEab8K2veq8" />
 
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Lumos" />
@@ -28,7 +29,7 @@
   <link rel="apple-touch-icon" href="assets/v3/apple-touch-icon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="preload" as="image" href="assets/v3/home-picked.webp" type="image/webp" />
 
   <script type="application/ld+json">
@@ -149,7 +150,7 @@
     .stage { position: relative; height: 560px; perspective: 2200px; }
     .rig {
       position: absolute; left: 50%; top: 50%; width: 820px; aspect-ratio: 16 / 9; transform-style: preserve-3d;
-      transform: translate(var(--tx, -40%), -50%) rotateX(var(--rx, 50deg)) rotateZ(var(--rz, -30deg)) rotateY(var(--ry, 0deg));
+      transform: translate(var(--tx, -40%), -50%) rotateX(var(--rx, 6deg)) rotateZ(var(--rz, 0deg)) rotateY(var(--ry, -14deg));
     }
     .slab {
       position: absolute; inset: 0; border-radius: 24px; overflow: hidden; background: #000;
@@ -425,6 +426,113 @@
       *, *::before, *::after { animation: none !important; transition: none !important; }
       .rv { opacity: 1; transform: none; }
     }
+    /* ---------- Quiet, editorial layer: one warm accent used sparingly, serif display type, no glows ---------- */
+    :root {
+      --bg: #0b0b0d;
+      --text: #efede8;
+      --muted: rgba(239, 237, 232, 0.66);
+      --faint: rgba(239, 237, 232, 0.42);
+      --line: rgba(239, 237, 232, 0.09);
+      --glass: rgba(239, 237, 232, 0.025);
+      --gold: #cdb68a;
+      --gold-deep: #cdb68a;
+      --serif: 'Instrument Serif', 'Iowan Old Style', Georgia, serif;
+    }
+    body { font-weight: 400; letter-spacing: -0.005em; }
+    ::selection { background: rgba(205, 182, 138, .3); }
+
+    h1, h2, .tile h3, .apps-line h3, .plan h3, .final h2 {
+      font-family: var(--serif); font-weight: 400; letter-spacing: -0.015em;
+    }
+    .hero h1 { font-size: clamp(52px, 6.4vw, 92px); line-height: 1; margin: 26px 0 26px; }
+    h2 { font-size: clamp(38px, 4.8vw, 62px); line-height: 1.04; margin-bottom: 20px; }
+    .copy h2 { font-size: clamp(36px, 4vw, 54px); }
+    .tile h3 { font-size: 32px; }
+    .apps-line h3 { font-size: 30px; }
+    .plan h3 { font-size: 30px; }
+    em.g { background: none; -webkit-background-clip: initial; background-clip: initial; color: inherit; font-style: italic; }
+    .hero p.lead, .head p, .copy > p { font-weight: 400; color: var(--muted); }
+
+    /* Buttons: a calm light button and a hairline one; no gradients, no shadows */
+    .btn { font-weight: 600; font-size: 14.5px; padding: 13px 24px; letter-spacing: .005em; transition: background .25s, color .25s, border-color .25s; }
+    .btn:hover { transform: none; }
+    .btn-gold { color: #0d0d0f; background: #efede8; box-shadow: none; }
+    .btn-gold:hover { background: #fff; }
+    .btn-glass { background: transparent; border: 1px solid rgba(239,237,232,.22); }
+    .btn-glass:hover { background: transparent; border-color: rgba(239,237,232,.5); }
+    .nav-links { font-weight: 500; }
+    .nav-links .btn { padding: 9px 18px; }
+    nav.top.solid { background: rgba(11, 11, 13, .82); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
+
+    /* Labels instead of glowing pills */
+    .pill { background: none; border: 0; padding: 0; color: var(--faint); font-weight: 500; letter-spacing: .16em; font-size: 12px; }
+    .pill i { width: 18px; height: 1px; border-radius: 0; background: var(--gold); box-shadow: none; }
+    .eyebrow { font-weight: 500; letter-spacing: .18em; font-size: 11.5px; color: var(--faint); }
+    .new { background: none; color: var(--gold); border: 1px solid rgba(205,182,138,.45); font-weight: 600; letter-spacing: .14em; font-size: 10px; }
+    .chips { gap: 0; color: var(--faint); font-size: 13.5px; }
+    .chips span { background: none; border: 0; padding: 0; }
+    .chips span + span::before { content: "·"; margin: 0 12px; color: var(--faint); }
+
+    /* Backgrounds: dark and still */
+    .hero { background: radial-gradient(1200px 700px at 70% 40%, rgba(239,237,232,.035), transparent 70%), var(--bg); }
+    .slab { border-radius: 14px; box-shadow: 0 0 0 1px rgba(239,237,232,.1), 0 50px 110px rgba(0,0,0,.7); }
+    .tv-glow { display: none; }
+    .tv-frame { background: #141416; border-radius: 16px; padding: 8px; box-shadow: 0 40px 90px rgba(0,0,0,.55), 0 0 0 1px rgba(239,237,232,.07); }
+    .tv-screen { border-radius: 9px; }
+    .tv-stand { background: #121214; }
+    .pillars { background: transparent; }
+    .pillar svg { color: var(--faint); width: 22px; height: 22px; stroke-width: 1.5; }
+    .pillar b { font-weight: 600; }
+    .stremio { background: #0e0e10; }
+    .final { background: #111113; border-radius: 20px; }
+    .final h2 { font-size: clamp(40px, 5vw, 64px); }
+
+    /* Cards and panels: flat, hairline, smaller radii */
+    .mini, .engine, .sync, .tile, .plan, .step, details, .apps-line { border-radius: 16px; background: var(--glass); }
+    .mini b, .step h3 { font-weight: 600; }
+    .engine, .sync, .tile { background: rgba(239,237,232,.02); }
+
+    /* Lists: a quiet rule instead of gold check bubbles */
+    .ticks li { padding-left: 26px; }
+    .ticks li::before { top: 13px; width: 12px; height: 1px; border-radius: 0; background: var(--gold); box-shadow: none; opacity: .8; }
+    .ticks li::after { display: none; }
+    .ticks b { font-weight: 600; }
+
+    /* Demos keep their motion, in neutral tones */
+    .sig.lit { border-color: rgba(239,237,232,.28); background: rgba(239,237,232,.06); }
+    .sig.lit i { background: #efede8; color: #111; }
+    .beam { background: linear-gradient(rgba(239,237,232,.6), transparent); }
+    .beam::after { background: rgba(239,237,232,.8); }
+    .orb { border-color: var(--line); box-shadow: none; background: rgba(20,20,22,.9); }
+    .orb .core, .flow .node i { background: radial-gradient(circle, #fffdf5, rgba(205,182,138,.8) 45%, rgba(205,182,138,0) 72%); }
+    .flow .node { border-color: var(--line); box-shadow: none; }
+    .flow path { stroke: rgba(239,237,232,.3); }
+    .grid4 .p.pick { box-shadow: 0 0 0 2px #efede8; }
+    .grid4 .p.pick::after { background: #efede8; color: #111; }
+    .result small, .seek small { color: var(--faint); font-weight: 600; }
+    .seek .found span:first-child { background: #efede8; color: #111; }
+    .seek.done .line::before { color: var(--text); }
+    .st .bar, .player .prog i, .cw .card .pg i { background: #efede8; }
+    .src small { color: var(--muted); }
+    .lock span { background: transparent; border: 1px solid var(--line); color: var(--muted); font-weight: 500; }
+    .svcs span { background: transparent; font-weight: 500; }
+
+    /* Pricing */
+    .plan.max { background: rgba(239,237,232,.04); border-color: rgba(205,182,138,.3); }
+    .plan.max::after { display: none; }
+    .plan .price b { font-family: var(--serif); font-weight: 400; font-size: 60px; letter-spacing: -.02em; }
+    .plan .price em { background: none; color: var(--gold); border: 1px solid rgba(205,182,138,.45); font-weight: 600; }
+
+    /* Install steps: serif numerals */
+    .step::before { width: auto; height: auto; display: block; background: none; border: 0; color: var(--gold); font-family: var(--serif); font-weight: 400; font-size: 34px; line-height: 1; margin-bottom: 16px; }
+
+    /* FAQ */
+    details[open] { background: rgba(239,237,232,.04); }
+    summary { font-weight: 600; font-size: 16.5px; }
+    summary::after { color: var(--faint); font-weight: 300; }
+    details a { color: var(--text); text-decoration-color: rgba(239,237,232,.35); text-underline-offset: 3px; }
+    .btn:focus-visible, a:focus-visible, button:focus-visible, summary:focus-visible { outline-color: rgba(239,237,232,.7); }
+    @media (max-width: 640px) { .chips { gap: 6px 16px; } .chips span + span::before { display: none; } }
   </style>
 </head>
 <body>
@@ -833,9 +941,9 @@
     new IntersectionObserver(es => { heroOn = es[0].isIntersecting; if (heroOn && !reduce) requestAnimationFrame(loop); }).observe(hero);
     function loop() {
       cx += (tx - cx) * .06; cy += (ty - cy) * .06; sc += (Math.min(scrollY / 700, 1) - sc) * .1;
-      rig.style.setProperty('--rx', (50 - 22 * sc - cy * 8).toFixed(2) + 'deg');
-      rig.style.setProperty('--rz', (-30 + 14 * sc + cx * 6).toFixed(2) + 'deg');
-      rig.style.setProperty('--ry', (cx * 8).toFixed(2) + 'deg');
+      rig.style.setProperty('--rx', (6 - 6 * sc - cy * 3).toFixed(2) + 'deg');
+      rig.style.setProperty('--rz', '0deg');
+      rig.style.setProperty('--ry', (-14 + 10 * sc + cx * 4).toFixed(2) + 'deg');
       if (heroOn && !reduce) requestAnimationFrame(loop);
     }
     loop();
